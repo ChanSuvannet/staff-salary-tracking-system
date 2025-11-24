@@ -2,9 +2,6 @@
 
 A modern, secure, and fully-featured **Staff Management & Salary Tracking System** designed for educational institutions and organizations. This system provides comprehensive staff management, precise attendance tracking (including QR-code mobile check-in), multi-level leave approval workflows, detailed reporting, and automatic account management – all built with Laravel 12 and FilamentPHP.
 
-Live Demo: [Add link if available]  
-Demo Credentials: [Optional]
-
 ---
 
 ## Key Features
