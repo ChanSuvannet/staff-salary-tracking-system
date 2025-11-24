@@ -1,45 +1,119 @@
-## Human Resource Management System – Project Overview
+# Staff Salary Tracking System
 
-A comprehensive Human Resource Management System featuring role-based multi-panel access for administrators, HR managers, and employees. The system streamlines employee management, attendance tracking, leave requests, payroll processing, and performance reviews. Implemented automated payroll generation with queue-based processing, real-time attendance check-in/out system, and dynamic settings management. The application features three separate authenticated panels with granular permission control using **Filament Shield**, ensuring secure data access based on user roles.
+A modern, secure, and fully-featured **Staff Management & Salary Tracking System** designed for educational institutions and organizations. This system provides comprehensive staff management, precise attendance tracking (including QR-code mobile check-in), multi-level leave approval workflows, detailed reporting, and automatic account management – all built with Laravel 12 and FilamentPHP.
 
----
-
-## **Key Features Delivered**
-
-* Multi-panel authentication system (Admin, HR, Employee portals)
-* Complete employee lifecycle management with department/position hierarchy
-* Real-time attendance tracking with check-in/out functionality
-* Leave management system with approval workflows
-* Automated payroll generation via Laravel commands and scheduled jobs
-* Performance review system with calculated ratings
-* Dynamic settings page for currency, date formats, and system configurations
-* Queue-based background processing for scalability
-* Role-based access control with Filament Shield integration
+Live Demo: [Add link if available]  
+Demo Credentials: [Optional]
 
 ---
 
-## **Technical Skills Used**
+## Key Features
 
-* **Laravel 12**
-* **Filament PHP 4** (Admin Panel Framework)
-* **Filament Shield** (Role Management)
-* **Laravel Queue System**
-* **Laravel Task Scheduling**
-* **MySQL Database Design**
-* **Livewire 3**
-* **Alpine.js**
-* **Tailwind CSS**
+### Staff Management
+
+- Add, edit, delete, and search staff profiles (name, contact, department, position, etc.)
+- Advanced filtering, sorting, and bulk operations
+- Data migration support from legacy systems
+
+### Role-Based Access Control
+
+- Multiple user roles: **Administrator, HR, Faculty Head, Lecturer, Staff**
+- Granular permissions using **Filament Shield**
+- Separate authenticated panels with role-specific dashboards
+
+### Attendance Tracking
+
+- Daily check-in / check-out with timestamp recording
+- Track absences, tardiness, and overtime sessions
+- **QR Code Mobile Attendance** – Staff can scan QR codes via mobile app for instant check-in
+- Real-time sync between web and mobile
+
+### Leave Management System
+
+- Support for Annual, Special, Mission, Sick leaves, etc.
+- Configurable multi-level approval workflow
+- Automated email/SMS notifications and reminders
+- Leave balance tracking and history
+
+### Overtime & Session Tracking
+
+- Record attendance for extra classes and scheduled sessions
+- Generate overtime reports for payroll integration
+
+### Reporting & Exports
+
+- Customizable reports (Staff Directory, Attendance Summary, Leave Balance, Overtime Hours)
+- Export to **PDF, Excel, CSV**
+- Printable and shareable formats
+
+### Security & Automation
+
+- Automatic account locking after **7 years of inactivity**
+- Reactivation workflow for dormant accounts
+- Secure authentication with remember-me and password policies
+
+### User Experience
+
+- Fully responsive design (Desktop, Tablet, Mobile)
+- Built with **Tailwind CSS** and **Alpine.js**
+- Fast, reactive interface powered by **Livewire 3**
+- WCAG-compliant accessibility features
+
+### Mobile Application (Companion App)
+
+- Native/hybrid mobile app for QR code attendance
+- Real-time synchronization with central database
+- Simple and intuitive scanning interface
 
 ---
 
-## **Deliverables**
+## Technology Stack
 
-* Fully functional multi-tenant HR management platform
-* database migrations with complete relational structure
-* Filament resources with CRUD operations
-* 3 separate authenticated panels with custom dashboards
-* Custom widgets for real-time statistics
-* Automated payroll generation system
-* Comprehensive role & permission management
-* Production-ready codebase with queue integration
- 
+| Technology              | Purpose                              |
+|-------------------------|---------------------------------------|
+| **Laravel 12**          | Backend Framework                     |
+| **FilamentPHP 4**       | Beautiful Admin Panel & Resource Management |
+| **Filament Shield**     | Advanced Role & Permission Management |
+| **Livewire 3**          | Reactive Components                    |
+| **Alpine.js**           | Lightweight Frontend Interactivity    |
+| **Tailwind CSS**        | Modern, Responsive Styling            |
+| **MySQL**               | Database                              |
+| **Laravel Sanctum**     | API Authentication (for Mobile App)   |
+| **Laravel Queue**       | Background Jobs (Reports, Notifications) |
+| **Laravel Scheduler**   | Automated Tasks (Account Locking, Reminders) |
+
+---
+
+## Project Structure Highlights
+
+- Clean MVC architecture  
+- All Filament resources with full CRUD  
+- Custom policies and gates for authorization  
+- Queue workers for heavy tasks (PDF generation, emails)  
+- Event-driven notifications  
+- Seeders and factories for testing/demo data  
+
+---
+
+## Installation (Local Development)
+
+```bash
+git clone https://github.com/yourusername/staff-salary-tracking-system.git
+cd staff-salary-tracking-system
+
+composer install
+cp .env.example .env
+
+composer install
+
+php artisan key:generate
+
+php artisan serve
+
+<!-- create database  Go to your project folder: \database\ database.sqlite->  -->
+
+php artisan migrate
+php artisan session:table
+php artisan migrate
+
+php artisan db:seed
