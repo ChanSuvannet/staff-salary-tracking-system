@@ -7,8 +7,8 @@
         <div class="text-center space-y-6">
             {{-- Live Clock --}}
             <div>
-                <p class="text-5xl font-bold" 
-                   x-data="{ time: '{{ now()->format('h:i:s A') }}' }" 
+                <p class="text-5xl font-bold"
+                   x-data="{ time: '{{ now()->format('h:i:s A') }}' }"
                    x-init="setInterval(() => { time = new Date().toLocaleTimeString('en-US') }, 1000)"
                    x-text="time">
                 </p>
@@ -22,8 +22,8 @@
                             {{-- Check In Card --}}
                             <x-filament::card>
                                 <div style="text-align: center; padding: 1rem;">
-                                    <x-filament::icon 
-                                        icon="heroicon-o-arrow-right-on-rectangle" 
+                                    <x-filament::icon
+                                        icon="heroicon-o-arrow-right-on-rectangle"
                                         class="w-6 h-6 text-success-500"
                                         style="width: 1.5rem; height: 1.5rem; margin: 0 auto 0.5rem;"
                                     />
@@ -39,8 +39,8 @@
                             {{-- Check Out Card --}}
                             <x-filament::card>
                                 <div style="text-align: center; padding: 1rem;">
-                                    <x-filament::icon 
-                                        icon="heroicon-o-arrow-left-on-rectangle" 
+                                    <x-filament::icon
+                                        icon="heroicon-o-arrow-left-on-rectangle"
                                         class="w-6 h-6 text-danger-500"
                                         style="width: 1.5rem; height: 1.5rem; margin: 0 auto 0.5rem;"
                                     />
@@ -56,7 +56,7 @@
                     </div>
                 </div>
 
-                
+
 
                 {{-- Working Hours Calculation --}}
                 @if($todayAttendance->check_in && $todayAttendance->check_out)
@@ -75,8 +75,8 @@
                 {{-- No Attendance Today --}}
                 <x-filament::card>
                     <div style="text-align: center; padding: 2rem;">
-                        <x-filament::icon 
-                            icon="heroicon-o-clock" 
+                        <x-filament::icon
+                            icon="heroicon-o-clock"
                             style="width: 4rem; height: 4rem; margin: 0 auto 1rem; color: rgb(156 163 175);"
                         />
                         <p style="font-size: 1.125rem; font-weight: 500; color: rgb(107 114 128);">
