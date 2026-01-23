@@ -29,8 +29,8 @@ class HrPanelProvider extends PanelProvider
             ->path('hr')
             ->login()
             ->passwordReset()
-            ->brandLogo(asset('images/logo.svg'))
-            ->favicon(asset('images/logo.svg'))
+            ->brandLogo(asset('images/image.png'))
+            ->favicon(asset('images/image.png'))
             ->colors([
                 'primary' => Color::Amber,
             ])
