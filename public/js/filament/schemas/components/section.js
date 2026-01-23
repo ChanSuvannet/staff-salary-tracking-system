@@ -1,0 +1,3 @@
+// section.js
+function s({collapsible:e,collapsed:t,persistCollapsedInSessionStorage:n}){return{collapsed:t,init(){n&&this.loadCollapsedState(),this.$watch("collapsed",(()=>this.saveCollapsedState()))},toggle(){e&&(this.collapsed=!this.collapsed)},loadCollapsedState(){if(!n)return;let e=sessionStorage.getItem(this.getStorageKey());e&&(this.collapsed=JSON.parse(e))},saveCollapsedState(){if(!n)return;sessionStorage.setItem(this.getStorageKey(),JSON.stringify(this.collapsed))},getStorageKey(){return`section-collapsed-${this.$el.id || this.$el.dataset.sectionKey || "default"}`}}}
+export{s as default};

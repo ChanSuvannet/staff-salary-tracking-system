@@ -1,0 +1,3 @@
+// modal.js
+function m({size:e="md",closeOnClickAway:t=!0,closeOnEscape:n=!0,focusable:o=!0}){return{open:!1,init(){this.$watch("open",(s=>{s?this.trapFocus():this.releaseFocus(),document.body.style.overflow=s?"hidden":""})),window.addEventListener("keydown",this.handleEscape.bind(this)),this.$el.addEventListener("click",this.handleClickAway.bind(this))},openModal(){this.open=!0},closeModal(){this.open=!1},handleEscape(e){n&&e.key==="Escape"&&this.open&&(e.preventDefault(),this.closeModal())},handleClickAway(e){t&&this.open&&e.target===this.$refs.modal&&(this.closeModal())},trapFocus(){o&&this.$nextTick((()=>{this.$refs.modal?.querySelector("[autofocus], input, textarea, select, button")?.focus()}))},releaseFocus(){}}}
+export{m as default};
