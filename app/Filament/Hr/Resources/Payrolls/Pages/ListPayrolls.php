@@ -6,6 +6,7 @@ use App\Filament\Hr\Resources\Payrolls\PayrollResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
+// List page for viewing all payroll records
 class ListPayrolls extends ListRecords
 {
     protected static string $resource = PayrollResource::class;
