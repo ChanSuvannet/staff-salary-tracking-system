@@ -8,24 +8,25 @@ use App\Filament\Resources\LeaveTypes\Pages\ListLeaveTypes;
 use App\Filament\Resources\LeaveTypes\Schemas\LeaveTypeForm;
 use App\Filament\Resources\LeaveTypes\Tables\LeaveTypesTable;
 use App\Models\LeaveType;
-use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use UnitEnum;
+use Filament\Forms\Form;
+
 class LeaveTypeResource extends Resource
 {
     protected static ?string $model = LeaveType::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::Calendar;
-    protected static string | UnitEnum | null $navigationGroup = 'Leave Management';
+    protected static ?string $navigationIcon = Heroicon::Calendar;
+    protected static ?string $navigationGroup = 'Leave Management';
 
-    public static function form(Schema $schema): Schema
+    // Define form fields using a dedicated schema class
+    public static function form(Form $form): Form
     {
-        return LeaveTypeForm::configure($schema);
+        return LeaveTypeForm::configure($form);
     }
 
+    // Configure table columns and actions
     public static function table(Table $table): Table
     {
         return LeaveTypesTable::configure($table);
@@ -33,11 +34,10 @@ class LeaveTypeResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
+    // Register pages for list, create, and edit views
     public static function getPages(): array
     {
         return [

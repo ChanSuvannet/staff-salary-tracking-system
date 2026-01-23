@@ -6,10 +6,12 @@ use App\Filament\Resources\LeaveTypes\LeaveTypeResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
+// Edit page for a leave type record
 class EditLeaveType extends EditRecord
 {
     protected static string $resource = LeaveTypeResource::class;
 
+    // Adds delete action to the header
     protected function getHeaderActions(): array
     {
         return [
