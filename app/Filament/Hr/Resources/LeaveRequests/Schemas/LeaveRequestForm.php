@@ -3,21 +3,20 @@
 namespace App\Filament\Hr\Resources\LeaveRequests\Schemas;
 
 use Carbon\Carbon;
-use Filament\Schemas\Schema;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
-use Filament\Schemas\Components\Utilities\Get;
-use Filament\Schemas\Components\Utilities\Set;
+use Filament\Forms\Form;
 
 class LeaveRequestForm
 {
-    public static function configure(Schema $schema): Schema
+    // Configures the form for creating/editing leave requests
+    public static function configure(Form $form): Form
     {
-        return $schema
-            ->components([
+        return $form
+            ->schema([
                 Select::make('user_id')
                     ->relationship('user', 'name')
                     ->searchable()
@@ -31,13 +30,11 @@ class LeaveRequestForm
                 DatePicker::make('start_date')
                     ->live()
                     ->required()
-                    ->afterStateUpdated(fn($state, Set $set, Get $get)=> 
-                        self::calculateDays($set,$get)),
+                    ->afterStateUpdated(fn($state, $set, $get) => self::calculateDays($set, $get)),
                 DatePicker::make('end_date')
                     ->live()
-                    ->afterStateUpdated(fn($state, Set $set, Get $get)=> 
-                        self::calculateDays($set,$get))
-                    ->required(),
+                    ->required()
+                    ->afterStateUpdated(fn($state, $set, $get) => self::calculateDays($set, $get)),
                 TextInput::make('days')
                     ->required()
                     ->disabled()
@@ -53,21 +50,19 @@ class LeaveRequestForm
                     ->required(),
                 DateTimePicker::make('approved_at'),
                 Textarea::make('rejection_reason')
-                    ->default(null)
                     ->columnSpanFull()
-                    ->visible(fn(Get $get) => $get('status') === 'rejected'),
+                    ->visible(fn($get) => $get('status') === 'rejected'),
             ]);
     }
 
-    protected static function calculateDays(Set $set, Get $get){
+    // Calculates total leave days (inclusive) from start and end dates
+    protected static function calculateDays($set, $get)
+    {
         $start = $get('start_date');
         $end = $get('end_date');
 
         if ($start && $end) {
-            $startDate = Carbon::parse($start);
-            $endDate = Carbon::parse($end);
-            $days = $startDate->diffInDays($endDate) + 1;
-
+            $days = Carbon::parse($start)->diffInDays(Carbon::parse($end)) + 1;
             $set('days', $days);
         }
     }

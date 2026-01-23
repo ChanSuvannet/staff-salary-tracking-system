@@ -8,23 +8,24 @@ use App\Filament\Hr\Resources\LeaveRequests\Pages\ListLeaveRequests;
 use App\Filament\Hr\Resources\LeaveRequests\Schemas\LeaveRequestForm;
 use App\Filament\Hr\Resources\LeaveRequests\Tables\LeaveRequestsTable;
 use App\Models\LeaveRequest;
-use BackedEnum;
 use Filament\Resources\Resource;
-use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
 
 class LeaveRequestResource extends Resource
 {
     protected static ?string $model = LeaveRequest::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::CalendarDays;
+    protected static ?string $navigationIcon = Heroicon::CalendarDays;
 
-    public static function form(Schema $schema): Schema
+    // Define form schema using a dedicated class
+    public static function form(Form $form): Form
     {
-        return LeaveRequestForm::configure($schema);
+        return LeaveRequestForm::configure($form);
     }
 
+    // Configure table layout using a dedicated class
     public static function table(Table $table): Table
     {
         return LeaveRequestsTable::configure($table);
@@ -32,11 +33,10 @@ class LeaveRequestResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
+    // Register pages for the resource
     public static function getPages(): array
     {
         return [

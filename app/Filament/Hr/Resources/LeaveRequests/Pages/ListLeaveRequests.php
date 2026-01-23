@@ -6,6 +6,7 @@ use App\Filament\Hr\Resources\LeaveRequests\LeaveRequestResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
+// Lists all leave requests with a "Create" button in the header
 class ListLeaveRequests extends ListRecords
 {
     protected static string $resource = LeaveRequestResource::class;
