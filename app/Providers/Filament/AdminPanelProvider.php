@@ -30,8 +30,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandLogo(asset('images/logo.svg'))
-            ->favicon(asset('images/logo.svg'))
+            ->brandLogo(asset('images/image.png'))
+            ->favicon(asset('images/image.png'))
             ->colors([
                 'primary' => Color::Indigo,
             ])
