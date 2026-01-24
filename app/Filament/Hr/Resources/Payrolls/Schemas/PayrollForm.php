@@ -28,6 +28,7 @@ class PayrollForm
                             $set('basic_salary', $user->salary);
                         }
                     }),
+            // select is month day
                 Select::make('month')
                     ->options([
                         'January' => 'January',

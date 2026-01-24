@@ -11,6 +11,7 @@ use Filament\Tables\Table;
 class AttendancesTable
 {
     public static function configure(Table $table): Table
+    // for this table of configure
     {
         return $table
             ->columns([
