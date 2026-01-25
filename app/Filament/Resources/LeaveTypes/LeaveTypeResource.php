@@ -1,49 +1,42 @@
 <?php
 
-namespace App\Filament\Resources\LeaveTypes;
+namespace App\Filament\Hr\Resources\LeaveRequests;
 
-use App\Filament\Resources\LeaveTypes\Pages\CreateLeaveType;
-use App\Filament\Resources\LeaveTypes\Pages\EditLeaveType;
-use App\Filament\Resources\LeaveTypes\Pages\ListLeaveTypes;
-use App\Filament\Resources\LeaveTypes\Schemas\LeaveTypeForm;
-use App\Filament\Resources\LeaveTypes\Tables\LeaveTypesTable;
-use App\Models\LeaveType;
+use App\Filament\Hr\Resources\LeaveRequests\Pages\CreateLeaveRequest;
+use App\Filament\Hr\Resources\LeaveRequests\Pages\EditLeaveRequest;
+use App\Filament\Hr\Resources\LeaveRequests\Pages\ListLeaveRequests;
+use App\Models\LeaveRequest;
 use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use Filament\Forms\Form;
+use BackedEnum;
+use UnitEnum;
 
-class LeaveTypeResource extends Resource
+class LeaveRequestResource extends Resource
 {
-    protected static ?string $model = LeaveType::class;
+    protected static ?string $model = LeaveRequest::class;
 
-    protected static ?string $navigationIcon = Heroicon::Calendar;
-    protected static ?string $navigationGroup = 'Leave Management';
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::CalendarDays;
 
-    // Define form fields using a dedicated schema class
-    public static function form(Form $form): Form
+    protected static string|UnitEnum|null $navigationGroup = 'Leave Management';
+
+    public static function form(Schema $schema): Schema
     {
-        return LeaveTypeForm::configure($form);
+        return $schema;
     }
 
-    // Configure table columns and actions
     public static function table(Table $table): Table
     {
-        return LeaveTypesTable::configure($table);
+        return $table;
     }
 
-    public static function getRelations(): array
-    {
-        return [];
-    }
-
-    // Register pages for list, create, and edit views
     public static function getPages(): array
     {
         return [
-            'index' => ListLeaveTypes::route('/'),
-            'create' => CreateLeaveType::route('/create'),
-            'edit' => EditLeaveType::route('/{record}/edit'),
+            'index' => ListLeaveRequests::route('/'),
+            'create' => CreateLeaveRequest::route('/create'),
+            'edit' => EditLeaveRequest::route('/{record}/edit'),
         ];
     }
 }
